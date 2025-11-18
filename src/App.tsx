@@ -1,14 +1,29 @@
+import { useCallback, useEffect, useState } from "react";
 import "./App.css";
-import useBattery from "./hooks/useBattery";
+import { useDebounce } from "./hooks/useDebounce";
 
 function App() {
-  const { charging, level } = useBattery();
+  const [name, setName] = useState("");
+
+  const callApi = useDebounce(
+    useCallback((...args: unknown[]) => {
+      console.log(...args);
+    }, []),
+    2000
+  );
+
+  useEffect(() => {
+    callApi(name);
+  }, [name, callApi]);
 
   return (
-    <>
-      {charging ? "Charging" : "Not charging"}
-      <h3>{level}</h3>
-    </>
+    <div>
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+    </div>
   );
 }
 
