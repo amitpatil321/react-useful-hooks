@@ -1,18 +1,15 @@
+import { useEffect } from "react";
 import "./App.css";
-import { useClickRef } from "./hooks/useClickRef";
+import { useOnline } from "./hooks/useOnline";
 
 function App() {
-  const handleClick = () => {
-    console.log("Button clicked!");
-  };
+  const online = useOnline();
 
-  const clickRef = useClickRef<HTMLButtonElement>(handleClick);
+  useEffect(() => {
+    console.log(online);
+  }, [online]);
 
-  return (
-    <div>
-      <button ref={clickRef}>Click me!</button>
-    </div>
-  );
+  return <div>Hello</div>;
 }
 
 export default App;
